@@ -39,14 +39,14 @@ git_repeat_deepen() {
 	printf '%s\n' "$output"
 	repo_dir=$(echo "$output" | awk -F "'" '{print $2}')
 	echo "Cloned to depth 1 in $repo_dir.  Attempting to unshallow...."
-	set -x
 
-	until git -C "$repo_dir" fetch --unshallow; do
+	while test true = "$(git -C "$repo_dir" rev-parse --is-shallow-repository)" &&
+		! git -C "$repo_dir" fetch --unshallow
+	do
 		echo "Network interrupted or repo not yet full.  Deepen by 50..." >&2
 		git -C "$repo_dir" fetch --deepen=50
 		sleep 2
 	done
-	set +x
 }
 
 if test -z "$depth"; then
