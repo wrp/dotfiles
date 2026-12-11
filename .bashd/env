@@ -1,10 +1,10 @@
 
 # Mask the value of all secrets
 env() {
-	echo "s/^($(
-		ls ~/.config/secrets/*.gpg | sed 's/\.gpg$//' | paste -sd'|' -
-	))=.*/\1=********/"
-	if test $# = 0; then
+	if
+		test $# = 0 &&
+		(cd ~/.config/secrets 2>/dev/null && compgen -G "*.gpg" >/dev/null)
+	then
 		command env |
 		sed -E "s@^($(
 			cd ~/.config/secrets; ls *.gpg | sed 's/\.gpg$//' | paste -sd'|' -
