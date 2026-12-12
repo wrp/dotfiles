@@ -50,7 +50,7 @@
 [core]
 	# whitespace = tab-in-indent
 	whitespace = indent-with-non-tab
-	editor = vim
+	editor = nvim
 	hooksPath = ~/.config/git/hooks
 [push]
 	default = upstream

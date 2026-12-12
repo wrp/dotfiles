@@ -83,7 +83,7 @@ vi() {
 		fi
 		set -- "$@" "$x"
 	done
-	vim "$@"    # .vimrc sets tmux titles
+	nvim "$@"    # .vimrc sets tmux titles
 }
 
 # Use various heuristics to determine if the user should

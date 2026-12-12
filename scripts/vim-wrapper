@@ -1,3 +1,3 @@
 #!/bin/sh
 
-NORENAMEVIM=1 vim "$@"
+NORENAMEVIM=1 nvim "$@"
