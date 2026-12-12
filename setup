@@ -116,6 +116,7 @@ setup_git() {
 }
 
 setup_local_files() {
+	SDKROOT=$(xcrun --sdk macosx --show-sdk-path 2> /dev/null)
 	create_file "$HOME/.bash-local" <<- EOF
 		EMAIL="$EMAIL"
 		UNAME="$UNAME"
@@ -123,12 +124,8 @@ setup_local_files() {
 		git@github.com:proj $EMAIL $UNAME
 		'
 		export EMAIL UNAME GIT_REMOTE_IDENTITY
+		${SDKROOT:+export SDKROOT='$SDKROOT'}
 	EOF
-
-	SDKROOT=$(xcrun --sdk macosx --show-sdk-path 2> /dev/null)
-	if test -n "$SDKROOT" && ! grep -q SDKROOT= $HOME/.bash-local; then
-		echo "export SDKROOT=$SDKROOT" >> $HOME/.bash-local
-	fi
 
 	create_file "$HOME/.config/CONFIG_SITE" <<- 'EOF'
 		if test "${prefix}" = NONE; then
