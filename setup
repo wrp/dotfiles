@@ -126,7 +126,7 @@ setup_local_files() {
 	EOF
 
 	SDKROOT=$(xcrun --sdk macosx --show-sdk-path 2> /dev/null)
-	if test -n "$SDKROOT"; then
+	if test -n "$SDKROOT" && ! grep -q SDKROOT= $HOME/.bash-local; then
 		echo "export SDKROOT=$SDKROOT" >> $HOME/.bash-local
 	fi
 
