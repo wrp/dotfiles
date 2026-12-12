@@ -50,7 +50,9 @@ set scrolloff=0
 set t_ti= t_te=  " Disable clear screen on exit
 set tags=./tags;  " Trigger ascending search
 set tildeop
-set viminfofile=$HOME/.config/vim/viminfo
+if !has('nvim')
+	set viminfofile=$HOME/.config/vim/viminfo
+endif
 set wildmenu
 set wildmode=longest,list,full
 highlight ColorColumn ctermbg=green
