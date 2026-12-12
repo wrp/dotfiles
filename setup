@@ -77,9 +77,10 @@ create_symlinks() {
 
 create_file() {
 	# Create files that should be local to this machine
+	local tab=$(printf '\t')
 	mkdir -p "$(dirname "$1")" || return 1
 	if ! test -f "$1"; then
-		cat > "$1"
+		sed -e "s/<tab> */${tab}/" > "$1"
 	elif diff "$1" - | grep -q .; then
 		warn "$1 already exists; not modifying"
 	fi
@@ -101,9 +102,9 @@ setup_git() {
 	done
 
 	( NO_GIT=1 create_file .gitconfig-local ) <<- EOF
-	[user]
-		email = ${EMAIL?}
-		name = ${UNAME?}
+		[user]
+		<tab>   email = ${EMAIL?}
+		<tab>   name = ${UNAME?}
 	EOF
 	if git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
 		if ! git diff-index --quiet HEAD --; then
@@ -129,13 +130,13 @@ setup_local_files() {
 
 	create_file "$HOME/.config/CONFIG_SITE" <<- 'EOF'
 		if test "${prefix}" = NONE; then
-			prefix="$HOME/$(uname -m)/$(uname -s)"
-			if test -n "$SDKROOT"; then
-				CFLAGS="-isysroot $SDKROOT $CFLAGS"
-				LDFLAGS="-Wl,-syslibroot,$SDKROOT $LDFLAGS"
-			fi
-			CPPFLAGS="-I${prefix}/include $CPPFLAGS"
-			LDFLAGS="-L${prefix}/lib $LDFLAGS"
+		<tab>   prefix="$HOME/$(uname -m)/$(uname -s)"
+		<tab>   if test -n "$SDKROOT"; then
+		<tab>   <tab>   CFLAGS="-isysroot $SDKROOT $CFLAGS"
+		<tab>   <tab>   LDFLAGS="-Wl,-syslibroot,$SDKROOT $LDFLAGS"
+		<tab>   fi
+		<tab>   CPPFLAGS="-I${prefix}/include $CPPFLAGS"
+		<tab>   LDFLAGS="-L${prefix}/lib $LDFLAGS"
 		fi
 	EOF
 
