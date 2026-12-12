@@ -5,6 +5,14 @@
 " Per-buffer (when a file is opened):
 "   syntax/*.vim, ftplugin/, after/ftplugin/, after/syntax/
 
+if !has('nvim') && !has('patch-8.1.0251')
+	echohl ErrorMsg
+	echomsg 'This vimrc needs Vim 8.1.0251 or newer; this is ' . v:version . '.'
+	echomsg 'Run "vim -u NONE" to start without any startup files.'
+	echohl None
+	cquit
+endif
+
 runtime lib/misc.vim
 
 colorscheme wrp
@@ -85,9 +93,7 @@ if has('nvim')
 	set undodir^=~/.run/nvim/undo//
 else
 	set directory^=~/.run/vim/swap//
-	if has("patch-8.1.0251")
-		set backupdir^=~/.run/vim/backup//
-	end
+	set backupdir^=~/.run/vim/backup//
 	set undodir^=~/.run/vim/undo//
 endif
 
