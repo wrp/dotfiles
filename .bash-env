@@ -32,6 +32,7 @@ export HISTSIZE=1000
 export HISTTIMEFORMAT='%H:%M:%S ' #%m/%d
 export IGNOREEOF=4
 export LESS='SFiMQRX#.95 -PM?f%f .?n?m(%T %i of %m) ..?ltlines %lt-%lb?L/%L. :byte %bB?s/%s. .?ccolumn %c. .?e(END) ?x- Next\: %x.:?pB%pB\%..%t'
+export NVIM_TERMDEFS='{"enter_ca_mode": "", "exit_ca_mode": ""}'
 export PAGER=less
 export PYTHONSTARTUP=$HOME/.pystartup
 export SHELL=bash
