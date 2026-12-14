@@ -28,8 +28,9 @@ insert_text() { test -n "$*" && PS1+=$(printf '\\\n%s' "$*"); }
 
 set_prompt() {
 	check_previous
-	insert_text '\D{%T%z}'  # Text in {} is passed to strftime for time
-	insert_text '[${wrp_elapsed-0}s]'
+	test -n "$SSH_CONNECTION" && insert_text "${__CYAN}[$(hostname)]"
+	insert_text '${__GREEN}\D{%T%z}'  # Text in {} is passed to strftime for time
+	insert_text '${__YELLOW}[${wrp_elapsed-0}s]'
 	insert_text '$__RESET'
 	insert_text '${HISTFILE_UNCHANGED+${__RED}|histfile-not-updating}'
 	insert_text '${DOTFILES_CHANGED+${__RED}|dotfiles-are-modified}'
