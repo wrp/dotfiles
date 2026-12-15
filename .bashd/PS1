@@ -15,10 +15,11 @@ fi
 check_previous() {
 	PS1='$( {
 		if test $? -ne 0; then
-			printf "\x01%s\x02" "$RESET$BOLD$RED";
+			new_color="$__BOLD$__RED";
 		else
-			printf "\x01%s\x02" "$RESET$CYAN";
+			new_color="$__CYAN";
 		fi
+		printf '%s' "$__RESET$new_color"
 	} )';
 }
 _add_pid() { PS1+="$(printf "%05d" "$$")"; }
@@ -28,9 +29,9 @@ insert_text() { test -n "$*" && PS1+=$(printf '\\\n%s' "$*"); }
 
 set_prompt() {
 	check_previous
-	test -n "$SSH_CONNECTION" && insert_text "${__CYAN}[$(hostname)]"
-	insert_text '${__GREEN}\D{%T%z}'  # Text in {} is passed to strftime for time
+	insert_text '\D{%T%z}'  # Text in {} is passed to strftime for time
 	insert_text '${__YELLOW}[${wrp_elapsed-0}s]'
+	test -n "$SSH_CONNECTION" && insert_text "$__CYAN[$(hostname)]"
 	insert_text '$__RESET'
 	insert_text '${HISTFILE_UNCHANGED+${__RED}|histfile-not-updating}'
 	insert_text '${DOTFILES_CHANGED+${__RED}|dotfiles-are-modified}'
