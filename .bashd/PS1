@@ -1,13 +1,13 @@
 
 if test -z "$SCRIPT"; then
-__RESET=$(printf '\x01%s\x02' "$RESET")
-__RED=$(printf '\x01%s\x02' "$RED")
-__GREEN=$(printf '\x01%s\x02' "$GREEN")
-__YELLOW=$(printf '\x01%s\x02' "$YELLOW")
-__BOLD_YELLOW=$(printf '\x01%s%s\x02' "$BOLD" "$YELLOW")
-__BLUE=$(printf '\x01%s\x02' "$BLUE")
-__MAGENTA=$(printf '\x01%s\x02' "$MAGENTA")
-__CYAN=$(printf '\x01%s\x02' "$CYAN")
+	__RESET=$(printf '\x01%s\x02' "$(tput sgr0)")
+	__RED=$(printf '\x01%s\x02' "$(tput setaf 1)")
+	__GREEN=$(printf '\x01%s\x02' "$(tput setaf 2)")
+	__YELLOW=$(printf '\x01%s\x02' "$(tput setaf 3)")
+	__BOLD=$(printf '\x01%s\x02' "$(tput bold)")
+	__BLUE=$(printf '\x01%s\x02' "$(tput setaf 4)")
+	__MAGENTA=$(printf '\x01%s\x02' "$(tput setaf 5)")
+	__CYAN=$(printf '\x01%s\x02' "$(tput setaf 6)")
 else
 	function tput() { : ; }
 fi
@@ -71,7 +71,7 @@ set_prompt() {
 	_add_pid
 	_add_pane_id
 	add_prompt_char
-	insert_text "$__BOLD_YELLOW"
+	insert_text "$__BOLD$__YELLOW"
 }
 set_prompt
 unset set_prompt
