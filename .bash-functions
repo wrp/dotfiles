@@ -115,16 +115,9 @@ after_cmd() {
 	return $_status
 }
 
-for args in '-f %m' '--format %Y'; do
-	if eval stat $args / > /dev/null 2>&1; then
-		eval "get_mtime() { stat $args \"\$1\"; }"
-		break;
-	fi
-done
-if ! type get_mtime > /dev/null 2>&1; then
-	warn Unable to figure out how to get mtime using stat. Please fix.
-	get_mtime() { echo 0; }
-fi
+get_mtime() {
+	stat --format %Y "$1" 2>/dev/null || stat -f %m "$1"
+}
 
 preexec_window_title() {
 	: runs before each interactive command
