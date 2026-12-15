@@ -43,7 +43,7 @@ g() {
 		top=$(command git show-worktree "$@") \
 		&& cwd=${PWD#$(command git rev-parse --show-toplevel)} \
 		&& cd "$top$cwd" \
-		&& echo "Changed directory to $top$CYAN$cwd"  \
+		&& echo "Changed directory to $top$(tput setaf 6)$cwd"  \
 		;
 		return;;
 	(clone ) shift; set -- clone-wrapper "$@";;
