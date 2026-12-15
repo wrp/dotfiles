@@ -72,6 +72,19 @@ read_file "$HOME"/dotfiles/lib/bash-preexec.sh
 preexec_functions+=(preexec_window_title before_cmd)
 precmd_functions+=(after_cmd)
 
+# in gr-all, devbox runs a project's init_hook after this file and
+# defines a lot of silly aliases.  Remove them before a prompt is
+# displayed so that any aliases that shadow utilities called in
+# the expansion of PS1 are not in place.
+# preexec is too late: aliases are expanded when the line is parsed.
+devbox_unalias() {
+	test -n "$DEVBOX_SHELL_ENABLED" || return 0
+	test -z "$__devbox_unaliased" || return 0
+	unalias -a   # Remove all existing aliases
+	__devbox_unaliased=1
+}
+precmd_functions+=(devbox_unalias)
+
 window-title
 
 if test "${BASH_VERSINFO[0]}" -lt 5; then
