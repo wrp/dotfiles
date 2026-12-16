@@ -59,7 +59,7 @@ shopt -s direxpand 2> /dev/null # prevent tab expand from expanding $D to \$D
 trap archive-bash-history 0
 trap 'V=1 SKIP_SECRETS=1 . "$HOME"/.bashrc' SIGUSR1
 trap '. "$HOME"/.bashd/PS1; window-title; "$HOME"/scripts/set-tmux-width' SIGWINCH
-check_directory_existence $HOME/.config git vim
+check_directory_existence $HOME/.config git vim nvim
 check_directory_existence $HOME/.run vim/{swap,backup,undo}
 
 # bash-preexec provides zsh-like 'preexec' (before each interactive command,

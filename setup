@@ -64,7 +64,7 @@ init() {
 	mkdir -p "$HOME"/.bash-history-dir || die
 	mkdir -p "$HOME"/.config/ctags || die
 	ln -fs "$HOME"/.ctags "$HOME"/.config/ctags/base.ctags || die
-	for dir in vim git lazygit; do
+	for dir in vim nvim git lazygit; do
 		ln -fs "$base"/config/$dir "$HOME"/.config/$dir || die
 	done
 }
