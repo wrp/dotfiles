@@ -22,7 +22,7 @@ cat "$word_path" >> "$tmp" || exit
 
 sort -u "$tmp" > "$tmp2" || exit
 
-size() { stat -f %z "$1"; }
+size() { wc -c < "$1"; }
 
 if test "$(size "$tmp2")" -gt "$(size "$word_path")"; then
 	cat "$tmp2" > "$word_path"
