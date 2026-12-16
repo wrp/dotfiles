@@ -24,7 +24,12 @@ while read local_ref local_obj remote_ref remote_obj; do
 	fi
 
 	if test -z "$ALLOW_WIP"; then
-		git rev-list ${remote_obj}..${local_obj} | while read oid; do
+		if test "$remote_obj" = 0000000000000000000000000000000000000000; then
+			range="$local_obj --not --remotes=$1"
+		else
+			range="$remote_obj..$local_obj"
+		fi
+		git rev-list $range | while read oid; do
 			if git show -s --format=%B "$oid" \
 				| git interpret-trailers --only-trailers \
 				| grep -iq '^Type: WIP'
@@ -32,7 +37,7 @@ while read local_ref local_obj remote_ref remote_obj; do
 				short=$(echo "$oid" | cut -b 1-9)
 				die "$short is work in progress (set ALLOW_WIP to allow)"
 			fi
-		done
+		done || exit 1
 	fi
 done >&2
 
