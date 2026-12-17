@@ -16,7 +16,5 @@ meson() {
 	case $first in
 	setup) shift; set -- "$first" "$arg" "$@";;
 	esac
-	set -v
 	command meson "$@"
-	set +v
 }
