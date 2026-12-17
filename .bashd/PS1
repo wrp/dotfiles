@@ -64,7 +64,7 @@ set_prompt() {
 			insert_text :
 		fi
 	fi
-	insert_text "$__CYAN"'${wrp_k8s_context:+[$wrp_k8s_context}'
+	insert_text "$__CYAN"'${wrp_k8s_context:+[k8s:$wrp_k8s_context}'
 	insert_text '${wrp_k8s_namespace:+:$wrp_k8s_namespace}'
 	insert_text '${wrp_k8s_context:+]}'
 	insert_text "$__YELLOW"'${trailer+[$trailer]}'
