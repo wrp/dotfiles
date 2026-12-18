@@ -23,7 +23,7 @@ g() {
 			-*[mn]|ciam) ;;
 			*)
 				arg=$(perl -e '
-					($s=shift) =~ s{(?<![~\w])(\d+)(?![~\w])|\{(\d+)\}}
+					($s=shift) =~ s{(?<![~^\w])(\d+)(?![~\w])|\{(\d+)\}}
 					{my $r=qx{git select-branch "$1$2"};
 					die "Cannot find branch" if $?; chomp $r; $r}ge;
 					print $s
@@ -56,3 +56,31 @@ g() {
 for cmd in ga gdm; do
 eval "$cmd() { echo 'OBSOLETE: Use g ${cmd#g} instead' >&2; return 1; }"
 done
+
+
+# re: s{(?<![~^\w])(\d+)(?![~\w])|\{(\d+)\}}
+#
+#   The pattern is two alternatives joined by |.
+#
+#   First alternative: (?<![~^\w])(\d+)(?![~\w])
+#
+#   This matches a standalone number and captures it in $1.
+#   - (?<![~^\w]) is a negative lookbehind.  The character before the number can't be ~, ^, or a word character (letter, digit, underscore).
+#   - (\d+) is one or more digits.
+#   - (?![~\w]) is a negative lookahead.  The character after the number can't be ~ or a word character.
+#
+#   \d is part of \w, so the two lookarounds force it to match whole digit runs only.  In 123a, backtracking to 12 doesn't help, because the next character is 3, which is a word character.
+#
+#   ┌──────────────────────────┬────────────────────────────────────────────┐
+#   │          input           │                  matches?                  │
+#   ├──────────────────────────┼────────────────────────────────────────────┤
+#   │ x 42 y, (42), -42, a,42  │ yes, the 42                                │
+#   ├──────────────────────────┼────────────────────────────────────────────┤
+#   │ 4.2                      │ yes, 4 and 2 separately (. isn't excluded) │
+#   ├──────────────────────────┼────────────────────────────────────────────┤
+#   │ v2, _42, 42abc, ~42, 42~ │ no                                         │
+#   └──────────────────────────┴────────────────────────────────────────────┘
+#
+#   Second alternative: \{(\d+)\}
+#
+#   This matches digits wrapped in literal braces, like {42}, and captures the digits in $2.  The whole match includes the braces, so the replacement removes them.
