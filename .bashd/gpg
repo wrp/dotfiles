@@ -1,0 +1,22 @@
+
+gpg_expiry_check() {
+	local stamp
+	local now
+	stamp=${XDG_CACHE_HOME:-$HOME/.cache}/gpg-expiry/valid
+	mkdir -p "${stamp%/*}"
+	if test -n "$(find "${stamp%/*}" -type f -mtime -1)"; then
+		return
+	fi
+	now=$(date +%s)
+	gpg --list-secret-keys --with-colons \
+	| awk -F: -v now="$now" '
+		($1 == "sec" || $1 == "ssb") && $2 != "r" && $7 != "" {
+			days = int(($7 - now) / 86400)
+			if (days < 30) {
+				printf "WARNING: %s %s expires in %d days\n",
+					$1, $5, days
+				status=1
+			}
+		} END {exit status}' >&2 \
+	&& date > "$stamp"
+}

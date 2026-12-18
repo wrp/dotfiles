@@ -45,6 +45,10 @@ read_file "$HOME"/.bash-completions
 read_file "$HOME"/.bashd/*
 read_file "$HOME"/.bash-local
 
+case $- in
+*i*) gpg_expiry_check ;;
+esac
+
 write_hist_file
 set -o vi
 set -o physical # make pwd do the right thing w.r.t. symbolic links
