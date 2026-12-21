@@ -16,10 +16,10 @@ confirm() {
 	name=$1
 	type=$2
 	if file "$name" | grep -q "$type"; then
-		printf "$name looks like it is $type.  Abort (Y|n)? "
+		printf "$name looks like it is $type.  Continue (y|N)? "
 		read yn < /dev/tty
 		case $yn in
-		n|N|no|NO) ;;
+		y|Y|yes|YES) printf 'continuing...\r';;
 		*) die aborting;;
 		esac
 	fi
