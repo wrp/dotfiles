@@ -50,7 +50,7 @@ gcloud() {
 		shift
 		unset stfu
 	fi
-	echo command gcloud ${stfu+-q} "$@"
+	command gcloud ${stfu+-q} "$@"
 }
 gcurl() {
 	curl \
