@@ -2,15 +2,20 @@
 
 git rev-parse || exit
 
+unset default
+case ${default="$(git config init.defaultBranch)"} in
+main|master|develop) unset default;;
+esac
+
 # Write the name of the base branch to stdout
 if ! ( \
 	git config diff.base-branch \
-	|| for b in main master "$(git config init.defaultBranch)"
+	|| for b in "$default" main master develop
 		do
 			git rev-parse --abbrev-ref --verify -q "$b" && exit
 		done
 )
 then
-	echo >&2 diff.base-branch unset and no main/master ref
+	echo >&2 diff.base-branch is unset and none of $default${default:+, }main, master, or develop exist
 	exit 1
 fi
